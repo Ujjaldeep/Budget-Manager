@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Manager</title>
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ================= HEADER ================= -->
+        <header>
+            <h1>Budget Manager</h1>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <img src="moon.svg" alt="Moon icon" id="theme-icon" />
+            </button>
+            <br><br>
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-page="overview">Overview</button>
+                <button class="nav-btn" data-page="food">Food</button>
+                <button class="nav-btn" data-page="lifestyle">Lifestyle</button>
+                <button class="nav-btn" data-page="misc">Misc</button>
+                <button class="nav-btn" data-page="analytics">Analytics</button>
+                <button class="nav-btn" data-page="settings">Settings</button>
+            </nav>
+        </header><br>
+
+        <!-- ================= MAIN ================= -->
+        <main>
+
+            <!-- ---------- OVERVIEW ---------- -->
+            <div id="overview-page" class="page active fade-up">
+                <h2>Budget Overview</h2>
+
+                <div class="income-section">
+                    <div class="income-display fade-up">
+                        <h3>Total Income</h3>
+                        <p class="income-amount">₹<span id="total-income">0</span></p>
+                    </div>
+
+                    <div class="income-display fade-up">
+                        <h3>Total Allocated</h3>
+                        <p class="income-amount">₹<span id="total-allocated">0</span></p>
+                    </div>
+
+                    <div class="income-display fade-up">
+                        <h3>Remaining Allocation</h3>
+                        <p class="income-amount">₹<span id="remaining-income">0</span></p>
+                    </div>
+
+                    <div class="income-display fade-up">
+                        <h3>Total Spent</h3>
+                        <p class="income-amount">₹<span id="total-spent">0</span></p>
+                    </div>
+                </div>
+
+                <div class="budgets-summary fade-up">
+                    <h3>Budget Summary</h3>
+                    <div id="budgets-overview"></div>
+                </div>
+            </div>
+
+            <!-- ---------- FOOD PAGE ---------- -->
+            <div id="food-page" class="page fade-up">
+                <h2>Food Budget</h2>
+
+                <div class="budget-info">
+                    <h3>Details</h3>
+                    <p>Allocated: ₹<span id="food-allocated">0</span></p>
+                    <p>Spent: ₹<span id="food-spent">0</span></p>
+                    <p>Remaining: ₹<span id="food-remaining">0</span></p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="food-progress"></div>
+                    </div>
+                </div>
+
+                <div class="transaction-section">
+                    <h3>Add Transaction</h3>
+                    <form id="food-transaction-form">
+                        <input type="text" id="food-description" placeholder="Description" required />
+                        <input type="number" id="food-amount" placeholder="Amount" step="0.01" min="0" required />
+                        <input type="date" id="food-date" required />
+                        <button type="submit">Add</button>
+                    </form>
+                </div>
+
+                <div class="transactions-list fade-up">
+                    <h3>Transactions</h3>
+                    <div id="food-transactions"></div>
+                </div>
+            </div>
+
+            <!-- ---------- LIFESTYLE PAGE ---------- -->
+            <div id="lifestyle-page" class="page fade-up">
+                <h2>Lifestyle Budget</h2>
+
+                <div class="budget-info">
+                    <h3>Details</h3>
+                    <p>Allocated: ₹<span id="lifestyle-allocated">0</span></p>
+                    <p>Spent: ₹<span id="lifestyle-spent">0</span></p>
+                    <p>Remaining: ₹<span id="lifestyle-remaining">0</span></p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="lifestyle-progress"></div>
+                    </div>
+                </div>
+
+                <div class="transaction-section">
+                    <h3>Add Transaction</h3>
+                    <form id="lifestyle-transaction-form">
+                        <input type="text" id="lifestyle-description" placeholder="Description" required />
+                        <input type="number" id="lifestyle-amount" placeholder="Amount" step="0.01" min="0" required />
+                        <input type="date" id="lifestyle-date" required />
+                        <button type="submit">Add</button>
+                    </form>
+                </div>
+
+                <div class="transactions-list fade-up">
+                    <h3>Transactions</h3>
+                    <div id="lifestyle-transactions"></div>
+                </div>
+            </div>
+
+            <!-- ---------- MISC PAGE ---------- -->
+            <div id="misc-page" class="page fade-up">
+                <h2>Misc Budget</h2>
+
+                <div class="budget-info">
+                    <h3>Details</h3>
+                    <p>Allocated: ₹<span id="misc-allocated">0</span></p>
+                    <p>Spent: ₹<span id="misc-spent">0</span></p>
+                    <p>Remaining: ₹<span id="misc-remaining">0</span></p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="misc-progress"></div>
+                    </div>
+                </div>
+
+                <div class="transaction-section">
+                    <h3>Add Transaction</h3>
+                    <form id="misc-transaction-form">
+                        <input type="text" id="misc-description" placeholder="Description" required />
+                        <input type="number" id="misc-amount" placeholder="Amount" step="0.01" min="0" required />
+                        <input type="date" id="misc-date" required />
+                        <button type="submit">Add</button>
+                    </form>
+                </div>
+
+                <div class="transactions-list fade-up">
+                    <h3>Transactions</h3>
+                    <div id="misc-transactions"></div>
+                </div>
+            </div>
+
+            <!-- ---------- ANALYTICS PAGE ---------- -->
+            <div id="analytics-page" class="page fade-up">
+                <h2>Expenditure Analytics</h2>
+
+                <div class="charts-container">
+                    <div class="chart-card fade-up">
+                        <h3>Spending by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="chart-card fade-up">
+                        <h3>Monthly Spending Trend</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+
+                    <div class="chart-card fade-up">
+                        <h3>Budget vs Spent</h3>
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------- SETTINGS PAGE ---------- -->
+            <div id="settings-page" class="page fade-up">
+                <h2>Settings</h2>
+
+                <div class="settings-section">
+                    <h3>Income & Budget Allocation</h3>
+
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label for="income">Monthly Income:</label>
+                            <input type="number" id="income" placeholder="Enter income" step="0.01" min="0" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="food-budget">Food Budget:</label>
+                            <input type="number" id="food-budget" placeholder="Enter budget" step="0.01" min="0" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lifestyle-budget">Lifestyle Budget:</label>
+                            <input type="number" id="lifestyle-budget" placeholder="Enter budget" step="0.01" min="0" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="misc-budget">Misc Budget:</label>
+                            <input type="number" id="misc-budget" placeholder="Enter budget" step="0.01" min="0" required />
+                        </div>
+
+                        <button type="submit">Save</button>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Export & Backup</h3>
+                    <button id="export-csv">Export Transactions (CSV)</button>
+                    <br><br>
+                    <button id="export-json">Export Full Data (JSON)</button>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Toast for alerts -->
+    <div id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
